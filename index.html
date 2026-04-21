@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀 희희낙락 — 옥스팜 트레일워커 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f0f0;
+    --text2: #888;
+    --text3: #555;
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.12);
+    --green-border: rgba(34,197,94,0.3);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.1);
+    --amber-border: rgba(245,158,11,0.3);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.1);
+    --red: #ef4444;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.6; }
+  body { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+  /* Header */
+  .header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .team-name { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+  .team-name span { color: var(--green); }
+  .subtitle { color: var(--text2); font-size: 13px; margin-top: 4px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+  .dday-box { text-align: right; }
+  .dday-num { font-size: 3rem; font-weight: 700; font-family: 'DM Mono', monospace; color: var(--green); line-height: 1; }
+  .dday-label { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .stat { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .stat-val { font-size: 18px; font-weight: 700; font-family: 'DM Mono', monospace; }
+  .stat-sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
+  .val-green { color: var(--green); }
+  .val-amber { color: var(--amber); }
+
+  /* Progress bar */
+  .prog { height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+  .prog-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width .4s ease; }
+
+  /* Grid */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Section */
+  .section-title { font-size: 10px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+
+  /* Members */
+  .member { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .member:last-child { border-bottom: none; }
+  .av { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .av-0 { background: rgba(245,158,11,.15); color: var(--amber); }
+  .av-1 { background: rgba(34,197,94,.15); color: var(--green); }
+  .av-2 { background: rgba(59,130,246,.15); color: var(--blue); }
+  .av-3 { background: rgba(168,85,247,.15); color: #a855f7; }
+  .member-name { flex: 1; font-weight: 500; font-size: 13px; }
+  .member-role { font-size: 11px; color: var(--text2); }
+  .done-badge { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+
+  /* Fund */
+  .fund-bar { height: 8px; background: var(--bg3); border-radius: 4px; overflow: hidden; margin: 10px 0 6px; }
+  .fund-fill { height: 100%; background: var(--green); border-radius: 4px; width: 100%; }
+  .fund-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text2); }
+  .noti { border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; margin-top: 10px; }
+  .noti-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+  .noti-green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+
+  /* Timeline */
+  .tl { list-style: none; }
+  .tl-i { display: flex; gap: 12px; padding-bottom: 14px; position: relative; }
+  .tl-i:last-child { padding-bottom: 0; }
+  .tl-line { position: absolute; left: 5px; top: 16px; bottom: 0; width: 1px; background: var(--border); }
+  .tl-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; z-index: 1; }
+  .dot-green { background: var(--green); box-shadow: 0 0 8px rgba(34,197,94,.4); }
+  .dot-amber { background: var(--amber); box-shadow: 0 0 8px rgba(245,158,11,.4); }
+  .dot-done { background: var(--bg3); border: 1px solid var(--border2); }
+  .tl-date { font-size: 11px; font-weight: 500; color: var(--text3); min-width: 50px; flex-shrink: 0; margin-top: 3px; font-family: 'DM Mono', monospace; }
+  .tl-text { font-size: 13px; color: var(--text); }
+  .tl-note { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  /* Bus */
+  .bus-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .bus-row:last-child { border-bottom: none; }
+  .bus-row.highlight { background: rgba(34,197,94,.05); border-radius: var(--radius-sm); padding: 10px 10px; margin: 2px -10px; border: 1px solid var(--green-border) !important; }
+  .bus-time { font-weight: 700; font-family: 'DM Mono', monospace; min-width: 46px; color: var(--text); }
+  .bus-grade { font-size: 10px; padding: 2px 7px; border-radius: 10px; flex-shrink: 0; }
+  .grade-gen { background: var(--bg3); color: var(--text2); border: 1px solid var(--border2); }
+  .grade-prem { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,.3); }
+  .bus-info { flex: 1; color: var(--text2); font-size: 12px; }
+  .seat-warn { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: rgba(239,68,68,.1); color: var(--red); border: 1px solid rgba(239,68,68,.3); margin-left: 4px; }
+  .vote-wrap { display: flex; align-items: center; gap: 6px; }
+  .vote-btn { font-size: 12px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); cursor: pointer; transition: all .15s; font-family: 'Noto Sans KR', sans-serif; }
+  .vote-btn:hover { border-color: var(--green); color: var(--green); }
+  .vote-btn.active { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+  .vote-cnt { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text2); min-width: 16px; text-align: center; }
+
+  /* Accommodation */
+  .accom-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .accom-row:last-child { border-bottom: none; }
+  .dist { font-size: 10px; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; white-space: nowrap; margin-top: 2px; }
+  .dist-near { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+  .dist-mid { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+  .accom-name { font-weight: 500; font-size: 13px; margin-bottom: 2px; }
+  .accom-addr { font-size: 11px; color: var(--text2); }
+  .accom-tel { font-size: 11px; color: var(--blue); margin-top: 2px; }
+
+  /* Checklist */
+  .chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; transition: opacity .15s; }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-item:hover { opacity: .8; }
+  .chk-item.done .chk-text { color: var(--text3); text-decoration: line-through; }
+  .chkbox { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--border2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px; transition: all .15s; }
+  .chkbox.on { background: var(--green); border-color: var(--green); }
+  .chkbox.on::after { content: ''; display: block; width: 4px; height: 7px; border: 1.5px solid #000; border-top: none; border-left: none; transform: rotate(40deg) translateY(-1px); }
+  .chk-text { font-size: 13px; flex: 1; color: var(--text); }
+  .chk-meta { font-size: 11px; color: var(--text3); flex-shrink: 0; font-family: 'DM Mono', monospace; }
+
+  /* Links */
+  .link-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .link-item:last-child { border-bottom: none; }
+  .link-icon { width: 26px; height: 26px; border-radius: var(--radius-sm); background: var(--bg3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  a.link-text { color: var(--blue); text-decoration: none; font-size: 13px; }
+  a.link-text:hover { text-decoration: underline; }
+  .link-note { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  /* Loading overlay */
+  #loading { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 100; transition: opacity .4s; }
+  #loading.hide { opacity: 0; pointer-events: none; }
+  .loader-text { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text2); }
+  .loader-dot { animation: blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* Realtime indicator */
+  .rt-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 5px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    .dday-num { font-size: 2rem; }
+    .team-name { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="loader-text">불러오는 중<span class="loader-dot">...</span></div>
+</div>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="team-name">희희<span>낙락</span></div>
+      <div class="subtitle">2026 옥스팜 트레일워커 · 강원 인제군 · 4인 1조</div>
+      <div class="badges">
+        <span class="badge badge-green">100K Mixed</span>
+        <span class="badge badge-blue">제한 38시간</span>
+        <span class="badge badge-amber" id="badge-dday">D-?</span>
+      </div>
+    </div>
+    <div class="dday-box">
+      <div class="dday-num" id="dday-num">—</div>
+      <div class="dday-label">2026.05.16 06:00 스타트</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--text3)"><span class="rt-dot"></span>실시간 동기화</div>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-label">팀 등록 / 참가비</div>
+    <div class="stat-val val-green">완료 ✓</div>
+    <div class="stat-sub">100K · 50만원 납부</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">기부 펀딩</div>
+    <div class="stat-val val-green">160%</div>
+    <div class="stat-sub">800,000원 · 18명 후원</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">체크리스트</div>
+    <div class="stat-val" id="stat-chk">—</div>
+    <div class="prog"><div class="prog-fill" id="stat-prog" style="width:0%"></div></div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">버스 투표</div>
+    <div class="stat-val val-amber" id="stat-bus">—</div>
+    <div class="stat-sub" id="stat-bus-sub">집계 중</div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="col">
+
+    <!-- 팀원 -->
+    <div>
+      <div class="section-title">팀원 구성</div>
+      <div class="card">
+        <div class="member">
+          <div class="av av-0">김문</div>
+          <div style="flex:1"><div class="member-name">김문환</div><div class="member-role">팀장 · 페이스 리더</div></div>
+          <span class="done-badge">등록완료</span>
+        </div>
+        <div class="member">
+          <div class="av av-1">이희</div>
+          <div style="flex:1"><div class="member-name">이희원</div><div class="member-role">팀원</div></div>
+          <span class="done-badge">등록완료</span>
+        </div>
+        <div class="member">
+          <div class="av av-2">김수</div>
+          <div style="flex:1"><div class="member-name">김수일</div><div class="member-role">팀원</div></div>
+          <span class="done-badge">등록완료</span>
+        </div>
+        <div class="member">
+          <div class="av av-3">이정</div>
+          <div style="flex:1"><div class="member-name">이정구</div><div class="member-role">팀원</div></div>
+          <span class="done-badge">등록완료</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 기부 -->
+    <div>
+      <div class="section-title">기부 펀딩 현황</div>
+      <div class="card">
+        <div class="noti noti-green">목표 500,000원 대비 160% 달성 · 18명 후원 완료</div>
+        <div class="fund-bar"><div class="fund-fill"></div></div>
+        <div class="fund-row">
+          <span>달성액 800,000원</span>
+          <span>+300,000원 초과</span>
+        </div>
+        <div class="noti noti-amber" style="margin-top:10px">⚠ 기부 마감 2026.04.23 17:00 — 추가 모금 마감 확인 필요</div>
+      </div>
+    </div>
+
+    <!-- 타임라인 -->
+    <div>
+      <div class="section-title">일정 타임라인</div>
+      <div class="card">
+        <ul class="tl">
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-done"></div><div class="tl-date">완료</div><div class="tl-text">팀 등록 · 참가비 · 기부펀딩 개설<div class="tl-note">모두 완료</div></div></li>
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-amber"></div><div class="tl-date">이번주</div><div class="tl-text">숙소 예약 (5.15 체크인)<div class="tl-note">성수기 · 전화 직접 예약</div></div></li>
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-amber"></div><div class="tl-date">이번주</div><div class="tl-text">교통편 확정 및 예매<div class="tl-note">18:05 우등 잔여 10석 주의</div></div></li>
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-green"></div><div class="tl-date">5월초</div><div class="tl-text">공식 GPX 다운로드 → Garmin 4대 등록<div class="tl-note">공홈 공지 후 즉시</div></div></li>
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-green"></div><div class="tl-date">5월초</div><div class="tl-text">서포터팀 확정 · CP별 보급 계획<div class="tl-note">원웨이 코스 — 서포터 필수</div></div></li>
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-green"></div><div class="tl-date">5.14 목</div><div class="tl-text">드롭백 패킹 · 야간 장비 점검</div></li>
+          <li class="tl-i"><div class="tl-line"></div><div class="tl-dot dot-green"></div><div class="tl-date">5.15 금</div><div class="tl-text">인제 이동 · 선수등록 · 브리핑<div class="tl-note">비봉로 48</div></div></li>
+          <li class="tl-i"><div class="tl-dot dot-amber"></div><div class="tl-date">5.16 토</div><div class="tl-text" style="font-weight:700;color:var(--green)">D-Day · 06:00 스타트</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 링크 -->
+    <div>
+      <div class="section-title">유용한 링크</div>
+      <div class="card">
+        <div class="link-item"><div class="link-icon">🌐</div><a class="link-text" href="https://www.oxfamtrailwalker.or.kr/ko" target="_blank">공식 홈페이지</a><span class="link-note">등록·공지</span></div>
+        <div class="link-item"><div class="link-icon">📅</div><a class="link-text" href="https://www.oxfamtrailwalker.or.kr/ko/about/schedule" target="_blank">대회 현장 일정</a><span class="link-note">브리핑·체크인</span></div>
+        <div class="link-item"><div class="link-icon">🗺</div><a class="link-text" href="https://www.oxfamtrailwalker.or.kr/ko/about/courses/map" target="_blank">코스 지도 · GPX</a><span class="link-note">100K 루트</span></div>
+        <div class="link-item"><div class="link-icon">🎁</div><a class="link-text" href="https://www.oxfamtrailwalker.or.kr/ko/about/benefit#welcomepack" target="_blank">참가자 패키지</a><span class="link-note">웰컴팩</span></div>
+        <div class="link-item"><div class="link-icon">🚌</div><a class="link-text" href="https://txbus.t-money.co.kr/otck/readAlcnList.do" target="_blank">T-money 시외버스 예매</a><span class="link-note">동서울→인제</span></div>
+        <div class="link-item"><div class="link-icon">📧</div><span class="link-text" style="color:var(--text2)">trailwalker@oxfam.or.kr</span><span class="link-note">02-739-8091</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="col">
+
+    <!-- 버스 투표 -->
+    <div>
+      <div class="section-title">교통편 투표 — 동서울 → 인제 · 5.15(금)</div>
+      <div class="card">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">인제터미널 하차 → 대회장(비봉로 48) 도보 2분 · 원하는 편에 투표하면 팀장이 단체 예매</div>
+        <div class="bus-row" id="bus-row-0">
+          <div class="bus-time">16:50</div>
+          <span class="bus-grade grade-gen">일반</span>
+          <div class="bus-info">14,000원 · 약 2시간</div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-0" onclick="castVote('bus_0','bus-btn-0','stat-v0')">투표</button><span class="vote-cnt" id="stat-v0">0</span></div>
+        </div>
+        <div class="bus-row" id="bus-row-1">
+          <div class="bus-time">17:35</div>
+          <span class="bus-grade grade-gen">일반</span>
+          <div class="bus-info">14,000원 · 약 1.5시간</div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-1" onclick="castVote('bus_1','bus-btn-1','stat-v1')">투표</button><span class="vote-cnt" id="stat-v1">0</span></div>
+        </div>
+        <div class="bus-row highlight" id="bus-row-2">
+          <div class="bus-time">18:05</div>
+          <span class="bus-grade grade-prem">우등</span>
+          <div class="bus-info">18,200원 · 약 1.5시간 <span class="seat-warn">잔여 10석</span></div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-2" onclick="castVote('bus_2','bus-btn-2','stat-v2')">투표</button><span class="vote-cnt" id="stat-v2">0</span></div>
+        </div>
+        <div class="bus-row" id="bus-row-3">
+          <div class="bus-time">18:40</div>
+          <span class="bus-grade grade-gen">일반</span>
+          <div class="bus-info">14,000원 · 약 1.5시간</div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-3" onclick="castVote('bus_3','bus-btn-3','stat-v3')">투표</button><span class="vote-cnt" id="stat-v3">0</span></div>
+        </div>
+        <div class="bus-row" id="bus-row-4">
+          <div class="bus-time">19:15</div>
+          <span class="bus-grade grade-gen">일반</span>
+          <div class="bus-info">14,000원 · 약 2시간</div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-4" onclick="castVote('bus_4','bus-btn-4','stat-v4')">투표</button><span class="vote-cnt" id="stat-v4">0</span></div>
+        </div>
+        <div class="bus-row" id="bus-row-5">
+          <div class="bus-time">19:20</div>
+          <span class="bus-grade grade-prem">우등</span>
+          <div class="bus-info">18,200원 · 약 1.5시간</div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-5" onclick="castVote('bus_5','bus-btn-5','stat-v5')">투표</button><span class="vote-cnt" id="stat-v5">0</span></div>
+        </div>
+        <div class="bus-row" id="bus-row-6">
+          <div class="bus-time">19:50</div>
+          <span class="bus-grade grade-gen">일반</span>
+          <div class="bus-info">14,000원 · 약 2시간</div>
+          <div class="vote-wrap"><button class="vote-btn" id="bus-btn-6" onclick="castVote('bus_6','bus-btn-6','stat-v6')">투표</button><span class="vote-cnt" id="stat-v6">0</span></div>
+        </div>
+        <div class="noti noti-amber" style="margin-top:10px">⚠ 잔여석은 조회 시점 기준 — 실시간 예매는 T-money에서 확인</div>
+      </div>
+    </div>
+
+    <!-- 숙소 투표 -->
+    <div>
+      <div class="section-title">숙소 후보 투표 — 인제읍 터미널 근거리</div>
+      <div class="card">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">대회장(비봉로 48) 기준 · 5.15(금) 1박 · 민박 전화 예약 필수</div>
+        <div class="accom-row">
+          <span class="dist dist-near">도보 5분</span>
+          <div style="flex:1">
+            <div class="accom-name">인제민박</div>
+            <div class="accom-addr">인제읍 비봉로16번길 30 · 대회장 최근거리</div>
+            <div class="accom-tel">010-8918-7755</div>
+          </div>
+          <div class="vote-wrap"><button class="vote-btn" id="acc-btn-0" onclick="castVote('acc_0','acc-btn-0','acc-v0')">투표</button><span class="vote-cnt" id="acc-v0">0</span></div>
+        </div>
+        <div class="accom-row">
+          <span class="dist dist-near">도보 5분</span>
+          <div style="flex:1">
+            <div class="accom-name">상동민박</div>
+            <div class="accom-addr">인제읍 비봉로40번길 31</div>
+            <div class="accom-tel">010-3132-0701</div>
+          </div>
+          <div class="vote-wrap"><button class="vote-btn" id="acc-btn-1" onclick="castVote('acc_1','acc-btn-1','acc-v1')">투표</button><span class="vote-cnt" id="acc-v1">0</span></div>
+        </div>
+        <div class="accom-row">
+          <span class="dist dist-near">도보 10분</span>
+          <div style="flex:1">
+            <div class="accom-name">강씨민박</div>
+            <div class="accom-addr">인제읍 덕산로 2</div>
+            <div class="accom-tel">010-5365-5892</div>
+          </div>
+          <div class="vote-wrap"><button class="vote-btn" id="acc-btn-2" onclick="castVote('acc_2','acc-btn-2','acc-v2')">투표</button><span class="vote-cnt" id="acc-v2">0</span></div>
+        </div>
+        <div class="accom-row">
+          <span class="dist dist-near">도보 5분</span>
+          <div style="flex:1">
+            <div class="accom-name">인제호텔</div>
+            <div class="accom-addr">인제읍 상동리 348-3</div>
+            <div class="accom-tel">033-461-4035</div>
+          </div>
+          <div class="vote-wrap"><button class="vote-btn" id="acc-btn-3" onclick="castVote('acc_3','acc-btn-3','acc-v3')">투표</button><span class="vote-cnt" id="acc-v3">0</span></div>
+        </div>
+        <div class="accom-row">
+          <span class="dist dist-mid">차량 5분</span>
+          <div style="flex:1">
+            <div class="accom-name">인제 자작나무 스테이</div>
+            <div class="accom-addr">인제읍 자작나무숲길 1112 · 리뷰 4.8★</div>
+            <div class="accom-tel">033-461-3377</div>
+          </div>
+          <div class="vote-wrap"><button class="vote-btn" id="acc-btn-4" onclick="castVote('acc_4','acc-btn-4','acc-v4')">투표</button><span class="vote-cnt" id="acc-v4">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 체크리스트 -->
+    <div>
+      <div class="section-title">팀 체크리스트</div>
+      <div class="card">
+        <div class="chk-item done" id="chk-0" onclick="toggleCheck(0)"><div class="chkbox on" id="chkbox-0"></div><div class="chk-text">팀 등록 완료 (4인)</div><div class="chk-meta">완료</div></div>
+        <div class="chk-item done" id="chk-1" onclick="toggleCheck(1)"><div class="chkbox on" id="chkbox-1"></div><div class="chk-text">참가비 납부 완료 (50만원)</div><div class="chk-meta">완료</div></div>
+        <div class="chk-item done" id="chk-2" onclick="toggleCheck(2)"><div class="chkbox on" id="chkbox-2"></div><div class="chk-text">기부 펀딩 페이지 개설 · 160% 달성</div><div class="chk-meta">완료</div></div>
+        <div class="chk-item" id="chk-3" onclick="toggleCheck(3)"><div class="chkbox" id="chkbox-3"></div><div class="chk-text">숙소 예약 (5.15 체크인)</div><div class="chk-meta">이번주</div></div>
+        <div class="chk-item" id="chk-4" onclick="toggleCheck(4)"><div class="chkbox" id="chkbox-4"></div><div class="chk-text">교통편 확정 및 예매</div><div class="chk-meta">이번주</div></div>
+        <div class="chk-item" id="chk-5" onclick="toggleCheck(5)"><div class="chkbox" id="chkbox-5"></div><div class="chk-text">공식 GPX 다운로드 → Garmin 4대 등록</div><div class="chk-meta">5월초</div></div>
+        <div class="chk-item" id="chk-6" onclick="toggleCheck(6)"><div class="chkbox" id="chkbox-6"></div><div class="chk-text">서포터팀 확정 (원웨이 필수)</div><div class="chk-meta">5월초</div></div>
+        <div class="chk-item" id="chk-7" onclick="toggleCheck(7)"><div class="chkbox" id="chkbox-7"></div><div class="chk-text">CP별 보급 계획 · 식품 리스트</div><div class="chk-meta">5월초</div></div>
+        <div class="chk-item" id="chk-8" onclick="toggleCheck(8)"><div class="chkbox" id="chkbox-8"></div><div class="chk-text">야간 장비 · 드롭백 패킹</div><div class="chk-meta">5.14</div></div>
+        <div class="chk-item" id="chk-9" onclick="toggleCheck(9)"><div class="chkbox" id="chkbox-9"></div><div class="chk-text">선수등록 · 브리핑 참석 (비봉로 48)</div><div class="chk-meta">5.15</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://gpbgdxtuwsciphotgxxq.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdwYmdkeHR1d3NjaXBob3RneHhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NTcwMjMsImV4cCI6MjA5MjMzMzAyM30.QXWeVf-5TKR8M2wVzfkok2UrQ0oVwJeOq5AiCGaiPfE';
+const headers = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+
+async function sb(method, table, body, params) {
+  let url = SUPABASE_URL + '/rest/v1/' + table;
+  if (params) url += '?' + params;
+  const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  return res.json();
+}
+
+// D-day
+function updateDday() {
+  const race = new Date('2026-05-16T06:00:00+09:00');
+  const now = new Date();
+  const d = Math.max(0, Math.floor((race - now) / 86400000));
+  document.getElementById('dday-num').textContent = 'D-' + d;
+  document.getElementById('badge-dday').textContent = 'D-' + d;
+}
+updateDday();
+
+// Load all data
+async function loadAll() {
+  try {
+    const [chkData, voteData] = await Promise.all([
+      sb('GET', 'checklist', null, 'order=id'),
+      sb('GET', 'votes', null, 'order=id')
+    ]);
+
+    // Apply checklist
+    if (Array.isArray(chkData)) {
+      chkData.forEach(row => applyCheck(row.id, row.checked));
+    }
+    updateCheckProgress();
+
+    // Apply votes
+    if (Array.isArray(voteData)) {
+      voteData.forEach(row => {
+        const cnt = document.getElementById(row.id.replace('_','-').replace('bus-','stat-v').replace('acc-','acc-v'));
+        // match by pattern
+        const busMatch = row.id.match(/^bus_(\d)$/);
+        const accMatch = row.id.match(/^acc_(\d)$/);
+        if (busMatch) document.getElementById('stat-v' + busMatch[1]).textContent = row.count;
+        if (accMatch) document.getElementById('acc-v' + accMatch[1]).textContent = row.count;
+      });
+      updateBusStat(voteData);
+    }
+
+    // Restore local vote selections
+    const myVote = localStorage.getItem('my_bus_vote');
+    if (myVote) {
+      const idx = parseInt(myVote);
+      document.getElementById('bus-btn-' + idx)?.classList.add('active');
+    }
+    const myAcc = localStorage.getItem('my_acc_vote');
+    if (myAcc) {
+      const idx = parseInt(myAcc);
+      document.getElementById('acc-btn-' + idx)?.classList.add('active');
+    }
+  } catch(e) { console.error(e); }
+  document.getElementById('loading').classList.add('hide');
+}
+
+function applyCheck(id, checked) {
+  const box = document.getElementById('chkbox-' + id);
+  const item = document.getElementById('chk-' + id);
+  if (!box || !item) return;
+  if (checked) { box.classList.add('on'); item.classList.add('done'); }
+  else { box.classList.remove('on'); item.classList.remove('done'); }
+}
+
+function updateCheckProgress() {
+  let cnt = 0;
+  for (let i = 0; i < 10; i++) {
+    if (document.getElementById('chkbox-' + i)?.classList.contains('on')) cnt++;
+  }
+  document.getElementById('stat-chk').textContent = cnt + ' / 10';
+  document.getElementById('stat-prog').style.width = Math.round(cnt / 10 * 100) + '%';
+}
+
+function updateBusStat(voteData) {
+  if (!Array.isArray(voteData)) return;
+  const busVotes = voteData.filter(r => r.id.startsWith('bus_'));
+  if (!busVotes.length) return;
+  const max = busVotes.reduce((a, b) => a.count >= b.count ? a : b);
+  const total = busVotes.reduce((s, r) => s + r.count, 0);
+  if (total === 0) { document.getElementById('stat-bus').textContent = '—'; document.getElementById('stat-bus-sub').textContent = '아직 투표 없음'; return; }
+  const timeMap = { bus_0:'16:50', bus_1:'17:35', bus_2:'18:05', bus_3:'18:40', bus_4:'19:15', bus_5:'19:20', bus_6:'19:50' };
+  document.getElementById('stat-bus').textContent = timeMap[max.id] || '—';
+  document.getElementById('stat-bus-sub').textContent = max.count + '표 · 총 ' + total + '표';
+}
+
+// Checklist toggle
+async function toggleCheck(id) {
+  const box = document.getElementById('chkbox-' + id);
+  const newVal = !box.classList.contains('on');
+  applyCheck(id, newVal);
+  updateCheckProgress();
+  try {
+    await sb('PATCH', 'checklist', { checked: newVal }, 'id=eq.' + id);
+  } catch(e) { console.error(e); }
+}
+
+// Vote (bus or acc) — one vote per session per category
+async function castVote(key, btnId, cntId) {
+  const isAcc = key.startsWith('acc_');
+  const storageKey = isAcc ? 'my_acc_vote' : 'my_bus_vote';
+  const prefix = isAcc ? 'acc' : 'bus';
+  const idx = key.split('_')[1];
+
+  const prev = localStorage.getItem(storageKey);
+
+  // Remove previous vote if exists
+  if (prev !== null && prev !== idx) {
+    const prevKey = prefix + '_' + prev;
+    const prevCntEl = document.getElementById((isAcc ? 'acc-v' : 'stat-v') + prev);
+    const prevBtnEl = document.getElementById(prefix + '-btn-' + prev);
+    const prevCnt = Math.max(0, parseInt(prevCntEl.textContent) - 1);
+    prevCntEl.textContent = prevCnt;
+    prevBtnEl?.classList.remove('active');
+    try { await sb('PATCH', 'votes', { count: prevCnt }, 'id=eq.' + prevKey); } catch(e) {}
+  }
+
+  // Toggle current
+  const btn = document.getElementById(btnId);
+  const cntEl = document.getElementById(cntId);
+  if (prev === idx) {
+    // Unvote
+    const newCnt = Math.max(0, parseInt(cntEl.textContent) - 1);
+    cntEl.textContent = newCnt;
+    btn.classList.remove('active');
+    localStorage.removeItem(storageKey);
+    try { await sb('PATCH', 'votes', { count: newCnt }, 'id=eq.' + key); } catch(e) {}
+  } else {
+    // Vote
+    const newCnt = parseInt(cntEl.textContent) + 1;
+    cntEl.textContent = newCnt;
+    btn.classList.add('active');
+    localStorage.setItem(storageKey, idx);
+    try { await sb('PATCH', 'votes', { count: newCnt }, 'id=eq.' + key); } catch(e) {}
+  }
+
+  // Refresh bus stat
+  try {
+    const voteData = await sb('GET', 'votes', null, 'order=id');
+    updateBusStat(voteData);
+  } catch(e) {}
+}
+
+// Realtime polling (every 10s)
+setInterval(async () => {
+  try {
+    const [chkData, voteData] = await Promise.all([
+      sb('GET', 'checklist', null, 'order=id'),
+      sb('GET', 'votes', null, 'order=id')
+    ]);
+    if (Array.isArray(chkData)) { chkData.forEach(r => applyCheck(r.id, r.checked)); updateCheckProgress(); }
+    if (Array.isArray(voteData)) {
+      voteData.forEach(r => {
+        const busM = r.id.match(/^bus_(\d)$/);
+        const accM = r.id.match(/^acc_(\d)$/);
+        if (busM) document.getElementById('stat-v' + busM[1]).textContent = r.count;
+        if (accM) document.getElementById('acc-v' + accM[1]).textContent = r.count;
+      });
+      updateBusStat(voteData);
+    }
+  } catch(e) {}
+}, 10000);
+
+loadAll();
+</script>
+</body>
+</html>
